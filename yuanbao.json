@@ -1,5 +1,5 @@
 {
-    "version": "2.81.0.629",
+    "version": "2.88.1.610",
     "description": "腾讯元宝 - AI智能助手，支持深度推理、联网搜索、划词搜索及多模态交互",
     "homepage": "https://yuanbao.tencent.com",
     "license": {
@@ -7,7 +7,7 @@
         "url": "https://yuanbao.tencent.com"
     },
     "url": "https://cdn-hybrid-prod.hunyuan.tencent.com/Desktop/business/channels/yuanbao_10046_x64.exe",
-    "hash": "fba26a6d4c45be92b8c8cf0b0772846328a7ce0c00e2941f1553aad71836d1ed",
+    "hash": "042643fbd963acc27ff249ef5c0f75ced052e7243ece1b083a82a0fd7fe5340a",
     "installer": {
         "script": [
             "7z e \"$dir\\$fname\" -o\"$dir\\_nsis_temp\" -tnsis -y | Out-Null",
