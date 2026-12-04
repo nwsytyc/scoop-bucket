@@ -1,4 +1,5 @@
 {
+    "##": "CDN updatecdn.meeting.qq.com returns 403 for any request carrying a Referer header; Scoop sets one for every URL except those matching sourceforge.net / portableapps.com, so we smuggle 'sourceforge.net' into the URL fragment (which is never sent to the server) to make Scoop omit the Referer header.",
     "version": "3.49.3.407",
     "description": "腾讯会议 - 多人实时视频会议软件",
     "homepage": "https://meeting.tencent.com",
@@ -6,7 +7,7 @@
         "identifier": "Proprietary",
         "url": "https://rule.tencent.com/rule/preview/ab9ea528-0bf1-47b3-a8c3-f001b98912e2"
     },
-    "url": "https://updatecdn.meeting.qq.com/cos/54c9b40e6f96de55a1773574d6e8804b/TencentMeeting_0300000000_3.49.3.407_x86_64.publish.officialwebsite.exe#/dl.7z",
+    "url": "https://updatecdn.meeting.qq.com/cos/54c9b40e6f96de55a1773574d6e8804b/TencentMeeting_0300000000_3.49.3.407_x86_64.publish.officialwebsite.exe#/dl.7z?sourceforge.net",
     "hash": "226e4eaa42bcf2114d281b389bd689f4e3f8d1435c186849b4b1c46b483c9301",
     "post_install": [
         "Get-ChildItem \"$dir\\`$_*\" | Rename-Item -NewName \"$version\" -Force",
@@ -26,6 +27,6 @@
         "regex": "\"md5\":\"(?<hash>[a-f0-9]+)\".+\"version\":\"([\\d\\.]+)\""
     },
     "autoupdate": {
-        "url": "https://updatecdn.meeting.qq.com/cos/$matchHash/TencentMeeting_0300000000_$version_x86_64.publish.officialwebsite.exe#/dl.7z"
+        "url": "https://updatecdn.meeting.qq.com/cos/$matchHash/TencentMeeting_0300000000_$version_x86_64.publish.officialwebsite.exe#/dl.7z?sourceforge.net"
     }
 }
