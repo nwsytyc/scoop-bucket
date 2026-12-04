@@ -48,6 +48,7 @@ Apps not available in any public Scoop bucket, maintained here:
 | [typeless](typeless.json) | Typeless - Interactive storytelling platform |
 | [vncviewer](vncviewer.json) | VNC Viewer - Control VNC enabled computers remotely (RealVNC) |
 | [typora](typora.json) | Typora - Minimal Markdown editor and reader (mirrored from extras for faster updates) |
+| [tencent-meeting](tencent-meeting.json) | 腾讯会议 - 多人实时视频会议软件 |
 
 ### Install individually
 
@@ -60,6 +61,7 @@ scoop install mybucket/updf
 scoop install mybucket/typeless
 scoop install mybucket/vncviewer
 scoop install mybucket/typora
+scoop install mybucket/tencent-meeting
 ```
 
 ## Package List
@@ -69,19 +71,19 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 | Bucket | Apps | Count |
 |--------|------|-------|
 | main | 1password-cli, 7zip, aria2, bbdown, bun, cacert, clink, cmder, claude-code, codex, curl, dark, deepseek-tui, edit, ffmpeg, gh, git, gow, innounp, kimi-cli, lsd, neovim, nodejs-lts, oh-my-posh, oh-my-pi, opencode, python, scoop-search, sudo, tldr, wget, warp, yt-dlp | 33 |
-| extras | anki, beyondcompare, calibre, carotdav, cc-switch, clash-party, cupscale, discord, ditto, dropit, emacs, everything, fastcopy, flow-launcher, foobar2000, foobar2000-encoders, fork, freetube, gimp, glazewm, googlechrome, homebank, joplin, listary, logseq, motrix, neeview, notion, obsidian, opera, potplayer, q-dir, qq, qview, retroarch, sharpkeys, slack, snipaste, telegram, tightvnc, treesheets, unlocker, vscode, wechat, wecom, wireshark, wox, xnview, zebar, zed, zen-browser | 52 |
+| extras | anki, beyondcompare, calibre, carotdav, cc-switch, clash-party, cupscale, discord, ditto, dropit, emacs, everything, fastcopy, flow-launcher, foobar2000, foobar2000-encoders, fork, freetube, gimp, glazewm, googlechrome, homebank, joplin, listary, logseq, motrix, neeview, notion, obsidian, opera, potplayer, q-dir, qq, qview, retroarch, sharpkeys, slack, snipaste, telegram, tightvnc, treesheets, unlocker, vscode, wechat, wecom, wireshark, wox, xnview, zebar, zed, zen-browser | 51 |
 | versions | innounp-unicode, nodejs20 | 2 |
 | sysinternals | process-explorer, pstools | 2 |
 | nonportable | zerotier-np | 1 |
 | games | eden, sak, steam | 3 |
 | dorado | powershell | 1 |
-| extras-cn | blender-cn, eudic, pixpin, tencent-meeting, tim, vlc-cn, weasel | 7 |
+| extras-cn | blender-cn, eudic, pixpin, tim, vlc-cn, weasel | 6 |
 | extras-plus | comfyui | 1 |
 | go-musicfox | go-musicfox | 1 |
 | main-plus | sendme | 1 |
-| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora | 7 |
-| **winget** | Tencent.ima-copilot, Tencent.Yuanbao | 2 |
-| **Total** | | **114** |
+| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora, tencent-meeting | 8 |
+| **winget** | Tencent.ima-copilot, Tencent.Yuanbao, NetEase.UURemote | 3 |
+| **Total** | | **113** |
 
 ### Held Packages
 
@@ -112,3 +114,4 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 - **TheBrain**: 下载 URL `salesapi.thebrain.com/?a=doDirectDownload&id=15002` 是 API 重定向，始终指向最新版 NSIS 安装包。新版本发布后需手动更新 hash。
 - **VNC Viewer (vncviewer)**: RealVNC 官方已停止提供独立 EXE 下载，现仅提供 MSI 安装包（RealVNC-Connect-Viewer-x.x.x-Windows.msi.zip）。使用 lessmsi 提取 MSI 内容。版本号通过 checkver 从官网下载页面获取。
 - **Typora (typora)**: 镜像自 extras 桶，因为官方源更新较慢导致 app 内部一直提示更新。本桶直接从 `download.typora.io` 拉取最新版本。
+- **腾讯会议 (tencent-meeting)**: 腾讯的 CDN `updatecdn.meeting.qq.com` 对任何带 `Referer` 头的请求返回 403，而 Scoop 默认会加 `Referer`（`lib/download.ps1`），导致更新报 `(403) Forbidden`。解法是在 URL 的 fragment 里塞进 `?sourceforge.net` 让 Scoop 省略该头（fragment 不会发给服务器）。**`url` 和 `autoupdate.url` 两处都要改**，否则跑一次 `scoop checkver -u` 就会退回 403。详见 [docs/cdn-403-referer.md](docs/cdn-403-referer.md)。

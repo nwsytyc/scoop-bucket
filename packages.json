@@ -127,7 +127,6 @@
       "blender-cn",
       "eudic",
       "pixpin",
-      "tencent-meeting",
       "tim",
       "vlc-cn",
       "weasel"
@@ -148,7 +147,8 @@
       "vncviewer",
       "updf",
       "typeless",
-      "typora"
+      "typora",
+      "tencent-meeting"
     ]
   },
   "winget": [
