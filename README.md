@@ -49,6 +49,7 @@ Apps not available in any public Scoop bucket, maintained here:
 | [vncviewer](vncviewer.json) | VNC Viewer - Control VNC enabled computers remotely (RealVNC) |
 | [typora](typora.json) | Typora - Minimal Markdown editor and reader (mirrored from extras for faster updates) |
 | [tencent-meeting](tencent-meeting.json) | 腾讯会议 - 多人实时视频会议软件 |
+| [omniget](omniget.json) | OmniGet - 1800+ 站点的媒体下载与整理桌面应用（内置 PDF/EPUB 阅读、音乐播放、笔记） |
 
 ### Install individually
 
@@ -62,6 +63,7 @@ scoop install mybucket/typeless
 scoop install mybucket/vncviewer
 scoop install mybucket/typora
 scoop install mybucket/tencent-meeting
+scoop install mybucket/omniget
 ```
 
 ## Package List
@@ -70,20 +72,20 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 
 | Bucket | Apps | Count |
 |--------|------|-------|
-| main | 1password-cli, 7zip, aria2, bbdown, bun, cacert, clink, cmder, claude-code, codex, curl, dark, deepseek-tui, edit, ffmpeg, gh, git, gow, innounp, kimi-cli, lsd, neovim, nodejs-lts, oh-my-posh, oh-my-pi, opencode, python, scoop-search, sudo, tldr, wget, warp, yt-dlp | 33 |
-| extras | anki, beyondcompare, calibre, carotdav, cc-switch, clash-party, cupscale, discord, ditto, dropit, emacs, everything, fastcopy, flow-launcher, foobar2000, foobar2000-encoders, fork, freetube, gimp, glazewm, googlechrome, homebank, joplin, listary, logseq, motrix, neeview, notion, obsidian, opera, potplayer, q-dir, qq, qview, retroarch, sharpkeys, slack, snipaste, telegram, tightvnc, treesheets, unlocker, vscode, wechat, wecom, wireshark, wox, xnview, zebar, zed, zen-browser | 51 |
+| main | 1password-cli, 7zip, aria2, bbdown, bun, cacert, clink, cmder, claude-code, codex, curl, dark, edit, ffmpeg, gh, git, gow, innounp, kimi-cli, lessmsi, lsd, neovim, nodejs-lts, oh-my-posh, oh-my-pi, ollama, opencode, python, scoop-search, sudo, tldr, wget, yt-dlp | 33 |
+| extras | anki, beyondcompare, calibre, carotdav, cc-switch, cupscale, discord, ditto, dropit, emacs, everything, fastcopy, flow-launcher, foobar2000, foobar2000-encoders, fork, freetube, glazewm, googlechrome, homebank, joplin, listary, logseq, motrix-next, neeview, notion, obsidian, ollama-full, onecommander, openwork, opera, potplayer, q-dir, qq, qview, retroarch, sharpkeys, slack, snipaste, telegram, tightvnc, treesheets, unlocker, vscode, warp-terminal, wechat, wecom, wireshark, wox, xnview, zebar, zed, zen-browser | 53 |
 | versions | innounp-unicode, nodejs20 | 2 |
 | sysinternals | process-explorer, pstools | 2 |
 | nonportable | zerotier-np | 1 |
 | games | eden, sak, steam | 3 |
-| dorado | powershell | 1 |
+| dorado | neteaseuu, powershell | 2 |
 | extras-cn | blender-cn, eudic, pixpin, vlc-cn, weasel | 5 |
 | extras-plus | comfyui | 1 |
 | go-musicfox | go-musicfox | 1 |
 | main-plus | sendme | 1 |
-| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora, tencent-meeting | 8 |
+| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora, tencent-meeting, omniget | 9 |
 | **winget** | Tencent.ima-copilot, Tencent.Yuanbao, NetEase.UURemote | 3 |
-| **Total** | | **112** |
+| **Total** | | **116** |
 
 ### Held Packages
 

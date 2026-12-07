@@ -29,7 +29,6 @@
       "codex",
       "curl",
       "dark",
-      "deepseek-tui",
       "edit",
       "ffmpeg",
       "gh",
@@ -37,18 +36,19 @@
       "gow",
       "innounp",
       "kimi-cli",
+      "lessmsi",
       "lsd",
       "neovim",
       "nodejs-lts",
       "oh-my-posh",
       "oh-my-pi",
+      "ollama",
       "opencode",
       "python",
       "scoop-search",
       "sudo",
       "tldr",
       "wget",
-      "warp",
       "yt-dlp"
     ],
     "extras": [
@@ -57,7 +57,6 @@
       "calibre",
       "carotdav",
       "cc-switch",
-      "clash-party",
       "cupscale",
       "discord",
       "ditto",
@@ -70,17 +69,19 @@
       "foobar2000-encoders",
       "fork",
       "freetube",
-      "gimp",
       "glazewm",
       "googlechrome",
       "homebank",
       "joplin",
       "listary",
       "logseq",
-      "motrix",
+      "motrix-next",
       "neeview",
       "notion",
       "obsidian",
+      "ollama-full",
+      "onecommander",
+      "openwork",
       "opera",
       "potplayer",
       "q-dir",
@@ -95,6 +96,7 @@
       "treesheets",
       "unlocker",
       "vscode",
+      "warp-terminal",
       "wechat",
       "wecom",
       "wireshark",
@@ -121,6 +123,7 @@
       "steam"
     ],
     "dorado": [
+      "neteaseuu",
       "powershell"
     ],
     "extras-cn": [
@@ -147,7 +150,8 @@
       "updf",
       "typeless",
       "typora",
-      "tencent-meeting"
+      "tencent-meeting",
+      "omniget"
     ]
   },
   "winget": [
