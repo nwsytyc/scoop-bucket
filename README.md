@@ -49,6 +49,7 @@ Apps not available in any public Scoop bucket, maintained here:
 | [vncviewer](vncviewer.json) | VNC Viewer - Control VNC enabled computers remotely (RealVNC) |
 | [typora](typora.json) | Typora - Minimal Markdown editor and reader (mirrored from extras for faster updates) |
 | [tencent-meeting](tencent-meeting.json) | 腾讯会议 - 多人实时视频会议软件 |
+| [tim](tim.json) | 腾讯 TIM - 轻量级 QQ 办公通讯软件 |
 
 ### Install individually
 
@@ -62,6 +63,7 @@ scoop install mybucket/typeless
 scoop install mybucket/vncviewer
 scoop install mybucket/typora
 scoop install mybucket/tencent-meeting
+scoop install mybucket/tim
 ```
 
 ## Package List
@@ -77,11 +79,11 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 | nonportable | zerotier-np | 1 |
 | games | eden, sak, steam | 3 |
 | dorado | powershell | 1 |
-| extras-cn | blender-cn, eudic, pixpin, tim, vlc-cn, weasel | 6 |
+| extras-cn | blender-cn, eudic, pixpin, vlc-cn, weasel | 5 |
 | extras-plus | comfyui | 1 |
 | go-musicfox | go-musicfox | 1 |
 | main-plus | sendme | 1 |
-| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora, tencent-meeting | 8 |
+| mybucket | workbuddy, yuanbao, thebrain, updf, typeless, vncviewer, typora, tencent-meeting, tim | 9 |
 | **winget** | Tencent.ima-copilot, Tencent.Yuanbao, NetEase.UURemote | 3 |
 | **Total** | | **113** |
 
@@ -115,3 +117,4 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 - **VNC Viewer (vncviewer)**: RealVNC 官方已停止提供独立 EXE 下载，现仅提供 MSI 安装包（RealVNC-Connect-Viewer-x.x.x-Windows.msi.zip）。使用 lessmsi 提取 MSI 内容。版本号通过 checkver 从官网下载页面获取。
 - **Typora (typora)**: 镜像自 extras 桶，因为官方源更新较慢导致 app 内部一直提示更新。本桶直接从 `download.typora.io` 拉取最新版本。
 - **腾讯会议 (tencent-meeting)**: 腾讯的 CDN `updatecdn.meeting.qq.com` 对任何带 `Referer` 头的请求返回 403，而 Scoop 默认会加 `Referer`（`lib/download.ps1`），导致更新报 `(403) Forbidden`。解法是在 URL 的 fragment 里塞进 `?sourceforge.net` 让 Scoop 省略该头（fragment 不会发给服务器）。**`url` 和 `autoupdate.url` 两处都要改**，否则跑一次 `scoop checkver -u` 就会退回 403。详见 [docs/cdn-403-referer.md](docs/cdn-403-referer.md)。
+- **腾讯 TIM (tim)**: 腾讯已撤下 `dldir1.qq.com` / `dldir1v6.qq.com` 上的所有 TIM 安装包（全部 404），但官方下载接口 `im.qq.com/rainbow/TIMDownload/` 还在返回已失效的 3.5.0 链接 —— 两个公共桶的 `tim` manifest 因此都装不上。可用源是 `qqdl.gtimg.cn/qqfile/qq/TIM/`，本桶维护一份可用版本。**版本号锁定、需手动更新**（腾讯发布新版后改 `url` + `hash`）。URL 末尾的 `#/dl.7z` 不能去掉：Scoop 靠本地文件名后缀决定解包方式，去掉后 `.exe` 不会被解包，安装等于没装。
