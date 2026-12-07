@@ -116,4 +116,6 @@ The full app suite is declared in [packages.json](packages.json) — 100+ apps a
 - **TheBrain**: 下载 URL `salesapi.thebrain.com/?a=doDirectDownload&id=15002` 是 API 重定向，始终指向最新版 NSIS 安装包。新版本发布后需手动更新 hash。
 - **VNC Viewer (vncviewer)**: RealVNC 官方已停止提供独立 EXE 下载，现仅提供 MSI 安装包（RealVNC-Connect-Viewer-x.x.x-Windows.msi.zip）。使用 lessmsi 提取 MSI 内容。版本号通过 checkver 从官网下载页面获取。
 - **Typora (typora)**: 镜像自 extras 桶，因为官方源更新较慢导致 app 内部一直提示更新。本桶直接从 `download.typora.io` 拉取最新版本。
+- **warp-terminal（不是 main 桶的 warp）**: main 桶的 `warp` 是 dgrijalva 的 "Create self-contained single binary applications" 编译工具，跟终端无关。实际在用的是 extras 桶的 `warp-terminal`（Rust 写的 AI 终端）。
+- **motrix-next（不是 motrix）**: extras 桶上游把 `motrix` 改名成了 `motrix-next`，旧名已不再更新。
 - **腾讯会议 (tencent-meeting)**: 腾讯的 CDN `updatecdn.meeting.qq.com` 对任何带 `Referer` 头的请求返回 403，而 Scoop 默认会加 `Referer`（`lib/download.ps1`），导致更新报 `(403) Forbidden`。解法是在 URL 的 fragment 里塞进 `?sourceforge.net` 让 Scoop 省略该头（fragment 不会发给服务器）。**`url` 和 `autoupdate.url` 两处都要改**，否则跑一次 `scoop checkver -u` 就会退回 403。详见 [docs/cdn-403-referer.md](docs/cdn-403-referer.md)。
